@@ -24,15 +24,12 @@ namespace TaskFlow.Modeller
            public bool Eslesir(string metin)
            {
             return AdSoyad.Contains(metin, StringComparison.OrdinalIgnoreCase)
-                // Unvan.Contains(metin,StringComparison.OrdinalIgnoreCase);
+                || Unvan.Contains(metin,StringComparison.OrdinalIgnoreCase);
            }
 
            public override string ToString()
            {
-              return $"ID: {Id}  
-              Ad Soyad: {AdSoyad}
-              Ünvan: {Unvan}"; 
-  
+              return $"ID: {Id}\nAd Soyad: {AdSoyad}\nÜnvan: {Unvan}";
         }
     }
 }

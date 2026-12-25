@@ -11,8 +11,7 @@ namespace TaskFlow.Modeller
         public string Aciklama { get; private set; }
         public DateTime OlusturmaTarihi { get; private set; }
         public IsDurumu Durum { get; set; }
-        public Calisan AtananCalisan { get; set; }
-
+        public Calisan? AtananCalisan { get; set; }
         public IsKalemi(string baslik, string aciklama, DateTime olusturmaTarihi)
         {
             if (string.IsNullOrWhiteSpace(baslik))
