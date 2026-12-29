@@ -1,4 +1,5 @@
 using TaskFlow.Arayuzler;
+using TaskFlow.Hatalar;
 
 namespace TaskFlow.Modeller
 {
@@ -15,10 +16,8 @@ namespace TaskFlow.Modeller
         public IsKalemi(string baslik, string aciklama, DateTime olusturmaTarihi)
         {
             if (string.IsNullOrWhiteSpace(baslik))
-                throw new ArgumentException("Başlık boş olamaz!");
+               throw new GecersizIslemException("Başlık boş olamaz!");
 
-            if (string.IsNullOrWhiteSpace(aciklama))
-                throw new ArgumentException("Açıklama boş olamaz!");
 
             Id = ++sayac;
             Baslik = baslik;
@@ -46,9 +45,9 @@ namespace TaskFlow.Modeller
                 || Aciklama.Contains(metin, StringComparison.OrdinalIgnoreCase);
         }
 
-        public override string ToString()
-        {
-            return $"ID: {Id} | Başlık: {Baslik} | Durum: {Durum}";
-        }
+       public override string ToString()
+     {
+    return $"{GetType().Name} | ID: {Id} | Başlık: {Baslik} | Durum: {Durum} | Son Tarih: {SonTarih:dd.MM.yyyy} | Çalışan: {AtananCalisan?.AdSoyad ?? "Atanmadı"}";
+     }
     }
 }

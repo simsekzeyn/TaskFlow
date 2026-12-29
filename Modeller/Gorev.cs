@@ -37,8 +37,8 @@ namespace TaskFlow.Modeller
 
     public enum Oncelik
     {
-        Dusuk,
-        Orta,
-        Yuksek
+        Dusuk = 1,
+        Orta = 2,
+        Yuksek = 3
     }
 }

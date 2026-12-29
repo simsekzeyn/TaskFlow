@@ -8,8 +8,7 @@ namespace TaskFlow.Modeller
             DateTime tarih, string konu)
             : base(baslik, aciklama, tarih)
         {
-            if (string.IsNullOrWhiteSpace(konu))
-                throw new ArgumentException("Araştırma konusu boş olamaz!");
+            
 
             Konu = konu;
         }
